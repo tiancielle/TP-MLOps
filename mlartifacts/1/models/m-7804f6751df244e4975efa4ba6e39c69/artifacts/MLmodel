@@ -1,0 +1,31 @@
+artifact_path: file:C:/Users/nasri/OneDrive/Desktop/5e/MLOps/tp-mlops/mlartifacts/1/models/m-7804f6751df244e4975efa4ba6e39c69/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.13.9
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+is_signature_from_type_hint: false
+mlflow_version: 3.16.1
+model_id: m-7804f6751df244e4975efa4ba6e39c69
+model_size_bytes: 275673
+model_uuid: m-7804f6751df244e4975efa4ba6e39c69
+prompts: null
+run_id: d3a3bc98c41b479786f916632a4c78a2
+signature:
+  inputs: '[{"type": "double", "name": "montant", "required": true}, {"type": "long",
+    "name": "anciennete", "required": true}, {"type": "long", "name": "freq_24h",
+    "required": true}, {"type": "long", "name": "nuit", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-10-02 06:26:56.848965'
