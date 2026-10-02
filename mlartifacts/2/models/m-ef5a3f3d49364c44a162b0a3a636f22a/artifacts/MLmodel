@@ -1,0 +1,24 @@
+artifact_path: file:C:/Users/nasri/OneDrive/Desktop/5e/MLOps/tp-mlops/mlartifacts/2/models/m-ef5a3f3d49364c44a162b0a3a636f22a/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.13.9
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types:
+    - sklearn.tree._tree.Tree
+mlflow_version: 3.16.1
+model_id: m-ef5a3f3d49364c44a162b0a3a636f22a
+model_size_bytes: 13067131
+model_uuid: m-ef5a3f3d49364c44a162b0a3a636f22a
+prompts: null
+run_id: 01e4fa959d4e4c01963c2e4f19f8a055
+utc_time_created: '2026-10-02 11:00:08.513851'
