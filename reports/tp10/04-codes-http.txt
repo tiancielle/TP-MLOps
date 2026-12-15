@@ -1,0 +1,67 @@
+> curl.exe -sv http://localhost:8000/health
+{"statut":"ok","modele_charge":true}* Host localhost:8000 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+*   Trying [::1]:8000...
+*   Trying 127.0.0.1:8000...
+* Established connection to localhost (127.0.0.1 port 8000) from 127.0.0.1 port 61546 
+* using HTTP/1.x
+> GET /health HTTP/1.1
+> Host: localhost:8000
+> User-Agent: curl/8.16.0
+> Accept: */*
+> 
+* Request completely sent off
+< HTTP/1.1 200 OK
+< date: Fri, 04 Dec 2026 11:14:16 GMT
+< server: uvicorn
+< content-length: 36
+< content-type: application/json
+< 
+{ [36 bytes data]
+* Connection #0 to host localhost:8000 left intact
+
+> python appel.py GET http://localhost:8000/health
+200 OK
+{"statut":"ok","modele_charge":true}
+
+> python appel.py GET http://localhost:8000/v1/model-info
+200 OK
+{"version_modele":"1.0.0","variables":["montant","anciennete","freq_24h","nuit"]}
+
+> python appel.py POST http://localhost:8000/v1/predict
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"203bd87a"}
+
+> python appel.py POST http://localhost:8000/v1/predict montant=-5
+422 Unprocessable Content
+{"detail":[{"type":"greater_than","loc":["body","montant"],"msg":"Input should be greater than 0","input":-5,"ctx":{"gt":0.0}}]}
+
+> python appel.py POST http://localhost:8000/v1/predict pays=MA
+422 Unprocessable Content
+{"detail":[{"type":"extra_forbidden","loc":["body","pays"],"msg":"Extra inputs are not permitted","input":"MA"}]}
+
+> python appel.py GET http://localhost:8000/v1/predict
+405 Method Not Allowed
+{"detail":"Method Not Allowed"}
+
+> python appel.py POST http://localhost:8000/predict
+404 Not Found
+{"detail":"Not Found"}
+
+GET /docs -> 200
+--- terminal 1
+INFO:     Started server process [19184]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61546 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61549 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61552 - "GET /v1/model-info HTTP/1.1" 200 OK
+2026-12-04 11:14:24,741 INFO prediction id=203bd87a version=1.0.0 proba=0.8899 duree_ms=51.5
+INFO:     127.0.0.1:61555 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64680 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:52217 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:52220 - "GET /v1/predict HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:52223 - "POST /predict HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52225 - "GET /docs HTTP/1.1" 200 OK

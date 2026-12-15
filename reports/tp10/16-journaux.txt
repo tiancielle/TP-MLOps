@@ -1,0 +1,20 @@
+--- terminal 1 (brouillon) : cle et donnees en clair
+2026-12-04 11:17:08,918 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+2026-12-04 11:17:14,374 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:62125 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62129 - "POST /v1/predict HTTP/1.1" 200 OK
+
+--- terminal 2 (version securisee)
+2026-12-04 11:17:06,270 INFO prediction id=633ce2ab version=1.0.0 proba=0.8899 duree_ms=88.6
+2026-12-04 11:17:16,984 INFO prediction id=6c2dfad5 version=1.0.0 proba=0.8899 duree_ms=37.1
+INFO:     127.0.0.1:59080 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:60971 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:52449 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+
+--- nombre de reponses par code, version securisee
+     63 200
+     14 401
+      7 422
+     41 429
+
+cle presente dans le journal securise : 0 ligne(s)

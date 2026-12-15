@@ -1,0 +1,6 @@
+> python tests/charge.py http://127.0.0.1:8000/v1/predict 200 1
+200 requetes, 1 clients : 32 req/s, mediane 29.7 ms, p95 46.6 ms
+
+> python tests/charge.py http://127.0.0.1:8001/v1/predict 200 1
+200 requetes, 1 clients : 7 req/s, mediane 125.6 ms, p95 221.5 ms
+
