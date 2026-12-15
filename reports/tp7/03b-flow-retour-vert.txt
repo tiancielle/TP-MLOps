@@ -1,0 +1,29 @@
+params.yaml : max_depth: 12 (remis)
+> python flow_mlops.py
+22:56:00.287 | INFO    | Flow run 'humongous-iguana' - Beginning flow run 'humongous-iguana' for flow 'reentrainement-fraude'
+22:56:00.303 | INFO    | Flow run 'humongous-iguana' - View at http://127.0.0.1:4200/runs/flow-run/b8f93271-af73-48ee-8759-fe8bf2716869
+22:56:04.857 | INFO    | Task run 'rejouer_pipeline-29e' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' is cached - skipping run, checking out outputs
+Updating lock file 'dvc.lock'
+
+Stage 'evaluer' is cached - skipping run, checking out outputs
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+        git add dvc.lock
+
+To enable auto staging, run:
+
+        dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+
+22:56:04.863 | INFO    | Task run 'rejouer_pipeline-29e' - Finished in state Completed()
+22:56:04.872 | INFO    | Task run 'lire_metriques-9d9' - Finished in state Completed()
+22:56:04.880 | INFO    | Task run 'valider-d09' - F1 0.8636 >= 0.82 : modele accepte
+22:56:04.884 | INFO    | Task run 'valider-d09' - Finished in state Completed()
+22:56:04.891 | INFO    | Task run 'notifier-0d1' - NOTIFICATION equipe : nouveau modele F1=0.8636
+22:56:04.895 | INFO    | Task run 'notifier-0d1' - Finished in state Completed()
+22:56:04.939 | INFO    | Flow run 'humongous-iguana' - Finished in state Completed()
+

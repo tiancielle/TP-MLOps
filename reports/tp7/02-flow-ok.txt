@@ -1,0 +1,17 @@
+> python flow_mlops.py
+22:55:12.737 | INFO    | Flow run 'zealous-cow' - Beginning flow run 'zealous-cow' for flow 'reentrainement-fraude'
+22:55:12.751 | INFO    | Flow run 'zealous-cow' - View at http://127.0.0.1:4200/runs/flow-run/34a63f2e-c622-4492-8e29-082a461f590c
+22:55:17.908 | INFO    | Task run 'rejouer_pipeline-25d' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' didn't change, skipping
+Stage 'evaluer' didn't change, skipping
+Data and pipelines are up to date.
+
+22:55:17.914 | INFO    | Task run 'rejouer_pipeline-25d' - Finished in state Completed()
+22:55:17.938 | INFO    | Task run 'lire_metriques-619' - Finished in state Completed()
+22:55:17.950 | INFO    | Task run 'valider-289' - F1 0.8636 >= 0.82 : modele accepte
+22:55:17.955 | INFO    | Task run 'valider-289' - Finished in state Completed()
+22:55:17.964 | INFO    | Task run 'notifier-5e2' - NOTIFICATION equipe : nouveau modele F1=0.8636
+22:55:17.969 | INFO    | Task run 'notifier-5e2' - Finished in state Completed()
+22:55:18.020 | INFO    | Flow run 'zealous-cow' - Finished in state Completed()
+

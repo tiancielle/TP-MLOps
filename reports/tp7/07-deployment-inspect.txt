@@ -1,0 +1,65 @@
+{
+    'id': 'a1da7c03-0924-4789-9d13-07bb25fef0d3',
+    'created': '2026-12-14T22:56:25.909936Z',
+    'updated': '2026-12-14T22:56:25.904988Z',
+    'name': 'hebdomadaire',
+    'version': '1845447dbc98278670245223c28af965',
+    'version_id': None,
+    'version_info': None,
+    'branch': None,
+    'base': None,
+    'root': None,
+    'description': 'None',
+    'flow_id': '3c299c0d-17f5-4445-9722-0be9019f2fba',
+    'concurrency_limit': None,
+    'global_concurrency_limit': None,
+    'concurrency_options': None,
+    'paused': False,
+    'schedules': [
+        {
+            'id': '059874af-d5bd-4de4-a84a-9d9827bac115',
+            'created': '2026-12-14T22:56:25.949916Z',
+            'updated': '2026-12-14T22:56:25.949944Z',
+            'deployment_id': 'a1da7c03-0924-4789-9d13-07bb25fef0d3',
+            'schedule': {
+                'cron': '0 6 * * 1',
+                'timezone': None,
+                'day_or': True
+            },
+            'active': True,
+            'max_scheduled_runs': None,
+            'parameters': {},
+            'slug': None
+        }
+    ],
+    'job_variables': {},
+    'parameters': {},
+    'pull_steps': [
+        {
+            'prefect.deployments.steps.set_working_directory': {
+                'directory': 
+'C:\\Users\\nasri\\OneDrive\\Desktop\\5e\\MLOps\\tp-mlops'
+            }
+        }
+    ],
+    'tags': [],
+    'labels': {'prefect.flow.id': '3c299c0d-17f5-4445-9722-0be9019f2fba'},
+    'work_queue_name': 'default',
+    'last_polled': '2026-12-14T23:03:23.268154Z',
+    'parameter_openapi_schema': {
+        'title': 'Parameters',
+        'type': 'object',
+        'properties': {}
+    },
+    'path': None,
+    'entrypoint': 'flow_mlops.py:reentrainement',
+    'storage_document_id': None,
+    'infrastructure_document_id': None,
+    'created_by': None,
+    'updated_by': None,
+    'work_queue_id': '79642c5a-df65-45f9-8148-ff15398ef7a4',
+    'enforce_parameter_schema': True,
+    'work_pool_name': 'pool-tp',
+    'status': 'READY',
+    'automations': []
+}

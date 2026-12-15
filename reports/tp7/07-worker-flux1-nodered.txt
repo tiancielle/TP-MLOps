@@ -1,0 +1,25 @@
+23:02:12.952 | INFO    | Task run 'valider-3a6' - Finished in state Completed()
+23:02:12.962 | INFO    | Task run 'notifier-c34' - NOTIFICATION equipe : nouveau modele F1=0.8636
+23:02:12.967 | INFO    | Task run 'notifier-c34' - Finished in state Completed()
+23:02:13.033 | INFO    | Flow run 'ubiquitous-anaconda' - Finished in state Completed()
+23:05:59.926 | INFO    | prefect.flow_runs.worker - Worker 'ProcessWorker 91e31204-4756-4a6b-b490-de926af009fe' submitting flow run '9b1fd6f3-d17b-48ce-9018-2579992a5c3f'
+23:06:01.480 | INFO    | prefect.flow_runs.worker - Flow run 'flying-teal' submitted to infrastructure
+23:06:08.274 | INFO    | Flow run 'flying-teal' - Running 1 deployment pull step(s)
+23:06:08.296 | INFO    | Flow run 'flying-teal' - Executing deployment step: set_working_directory
+23:06:09.197 | INFO    | Flow run 'flying-teal' - Deployment step 'set_working_directory' completed successfully
+23:06:09.694 | INFO    | Flow run 'flying-teal' - All deployment steps completed successfully
+23:06:14.998 | INFO    | Flow run 'flying-teal' - Beginning flow run 'flying-teal' for flow 'reentrainement-fraude'
+23:06:15.011 | INFO    | Flow run 'flying-teal' - View at http://127.0.0.1:4200/runs/flow-run/9b1fd6f3-d17b-48ce-9018-2579992a5c3f
+23:06:20.721 | INFO    | Task run 'rejouer_pipeline-9d6' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' didn't change, skipping
+Stage 'evaluer' didn't change, skipping
+Data and pipelines are up to date.
+
+23:06:20.726 | INFO    | Task run 'rejouer_pipeline-9d6' - Finished in state Completed()
+23:06:20.737 | INFO    | Task run 'lire_metriques-fa1' - Finished in state Completed()
+23:06:20.749 | INFO    | Task run 'valider-052' - F1 0.8636 >= 0.82 : modele accepte
+23:06:20.753 | INFO    | Task run 'valider-052' - Finished in state Completed()
+23:06:20.761 | INFO    | Task run 'notifier-f86' - NOTIFICATION equipe : nouveau modele F1=0.8636
+23:06:20.765 | INFO    | Task run 'notifier-f86' - Finished in state Completed()
+23:06:20.825 | INFO    | Flow run 'flying-teal' - Finished in state Completed()

@@ -1,0 +1,137 @@
+params.yaml : max_depth: 2
+> python flow_mlops.py
+22:55:32.362 | INFO    | Flow run 'generous-mink' - Beginning flow run 'generous-mink' for flow 'reentrainement-fraude'
+22:55:32.377 | INFO    | Flow run 'generous-mink' - View at http://127.0.0.1:4200/runs/flow-run/21f6b93c-0505-46bb-8d0b-9c8323232c3c
+22:55:53.279 | INFO    | Task run 'rejouer_pipeline-2fb' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : modele ecrit dans models/model.pkl
+Updating lock file 'dvc.lock'
+
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.2013, 'precision': 1.0, 'recall': 0.1119}
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+        git add dvc.lock
+
+To enable auto staging, run:
+
+        dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+
+22:55:53.286 | INFO    | Task run 'rejouer_pipeline-2fb' - Finished in state Completed()
+22:55:53.295 | INFO    | Task run 'lire_metriques-a53' - Finished in state Completed()
+22:55:53.305 | ERROR   | Task run 'valider-e00' - Task run failed with exception: ValueError('F1 0.2013 < seuil 0.82 : modele refuse')
+Traceback (most recent call last):
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1072, in run_context
+    yield self
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\flow_mlops.py", line 17, in valider
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse
+22:55:53.347 | ERROR   | Task run 'valider-e00' - Finished in state Failed('Task run encountered an exception ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+22:55:53.352 | ERROR   | Flow run 'generous-mink' - Encountered exception during execution: ValueError('F1 0.2013 < seuil 0.82 : modele refuse')
+Traceback (most recent call last):
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1462, in run_context
+    yield self
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2340, in run_flow_sync
+    engine.call_flow_fn()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1484, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\flow_mlops.py", line 27, in reentrainement
+    valider(mets)
+    ~~~~~~~^^^^^^
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+        task=self,
+    ...<2 lines>...
+        return_type=return_type,
+    )
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 2046, in run_task
+    return run_task_sync(**kwargs)
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1780, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ~~~~~~~~~~~~~^^
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 636, in result
+    raise self._raised
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1072, in run_context
+    yield self
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\flow_mlops.py", line 17, in valider
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse
+22:55:53.440 | INFO    | Flow run 'generous-mink' - Finished in state Failed('Flow run encountered an exception: ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+Traceback (most recent call last):
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\flow_mlops.py", line 30, in <module>
+    reentrainement()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\flows.py", line 1908, in __call__
+    return run_flow(
+        flow=self,
+    ...<2 lines>...
+        return_type=return_type,
+    )
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2499, in run_flow
+    ret_val = run_flow_sync(**kwargs)
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2342, in run_flow_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ~~~~~~~~~~~~~^^
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 872, in result
+    raise self._raised
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1462, in run_context
+    yield self
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2340, in run_flow_sync
+    engine.call_flow_fn()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1484, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\flow_mlops.py", line 27, in reentrainement
+    valider(mets)
+    ~~~~~~~^^^^^^
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+        task=self,
+    ...<2 lines>...
+        return_type=return_type,
+    )
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 2046, in run_task
+    return run_task_sync(**kwargs)
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1780, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ~~~~~~~~~~~~~^^
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 636, in result
+    raise self._raised
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1072, in run_context
+    yield self
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\flow_mlops.py", line 17, in valider
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse
+

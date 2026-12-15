@@ -1,0 +1,16 @@
+Version:              3.9.8
+API version:          0.8.4
+Python version:       3.13.9
+Git commit:           ecfab591
+Built:                Thu, Dec 10, 2026 09:48 PM
+OS/Arch:              win32/AMD64
+Profile:              ephemeral
+Server type:          ephemeral
+Pydantic version:     2.13.5
+Server:
+  Database:           sqlite
+  SQLite version:     3.50.4
+v24.11.0
+Node-RED v5.0.10
+Node.js v24.11.0
+Windows_NT 10.0.26300 x64 LE

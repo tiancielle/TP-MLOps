@@ -1,0 +1,11 @@
+> prefect server start
+Check out the dashboard at http://127.0.0.1:4200
+
+> prefect config set PREFECT_API_URL=http://127.0.0.1:4200/api
+Set 'PREFECT_API_URL' to 'http://127.0.0.1:4200/api'.
+Updated profile 'ephemeral'.
+
+> grep -E n_estimators|max_depth params.yaml
+  n_estimators: 300     # nombre d'arbres
+  max_depth: 12          # profondeur maximale
+

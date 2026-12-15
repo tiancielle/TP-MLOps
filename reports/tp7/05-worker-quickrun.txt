@@ -1,0 +1,23 @@
+Discovered type 'process' for work pool 'pool-tp'.
+Worker 'ProcessWorker 91e31204-4756-4a6b-b490-de926af009fe' started!
+23:01:50.611 | INFO    | prefect.flow_runs.worker - Worker 'ProcessWorker 91e31204-4756-4a6b-b490-de926af009fe' submitting flow run 'ab362289-3b8a-4fb1-a201-233ab877f2c6'
+23:01:51.911 | INFO    | prefect.flow_runs.worker - Flow run 'ubiquitous-anaconda' submitted to infrastructure
+23:01:59.688 | INFO    | Flow run 'ubiquitous-anaconda' - Running 1 deployment pull step(s)
+23:01:59.711 | INFO    | Flow run 'ubiquitous-anaconda' - Executing deployment step: set_working_directory
+23:02:00.592 | INFO    | Flow run 'ubiquitous-anaconda' - Deployment step 'set_working_directory' completed successfully
+23:02:01.016 | INFO    | Flow run 'ubiquitous-anaconda' - All deployment steps completed successfully
+23:02:06.555 | INFO    | Flow run 'ubiquitous-anaconda' - Beginning flow run 'ubiquitous-anaconda' for flow 'reentrainement-fraude'
+23:02:06.572 | INFO    | Flow run 'ubiquitous-anaconda' - View at http://127.0.0.1:4200/runs/flow-run/ab362289-3b8a-4fb1-a201-233ab877f2c6
+23:02:12.921 | INFO    | Task run 'rejouer_pipeline-1d8' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' didn't change, skipping
+Stage 'evaluer' didn't change, skipping
+Data and pipelines are up to date.
+
+23:02:12.926 | INFO    | Task run 'rejouer_pipeline-1d8' - Finished in state Completed()
+23:02:12.937 | INFO    | Task run 'lire_metriques-5e1' - Finished in state Completed()
+23:02:12.948 | INFO    | Task run 'valider-3a6' - F1 0.8636 >= 0.82 : modele accepte
+23:02:12.952 | INFO    | Task run 'valider-3a6' - Finished in state Completed()
+23:02:12.962 | INFO    | Task run 'notifier-c34' - NOTIFICATION equipe : nouveau modele F1=0.8636
+23:02:12.967 | INFO    | Task run 'notifier-c34' - Finished in state Completed()
+23:02:13.033 | INFO    | Flow run 'ubiquitous-anaconda' - Finished in state Completed()

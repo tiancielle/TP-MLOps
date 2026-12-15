@@ -1,0 +1,41 @@
+> prefect work-pool create --type process pool-tp
+Created work pool 'pool-tp'!
+
+To start a worker for this work pool, run:
+
+        prefect worker start --pool pool-tp
+
+└── UUID: bd7df624-c4e1-4f35-9645-88f58dc3eaeb
+└── Type: process
+└── Description: None
+└── Status: Not ready
+└── URL: http://127.0.0.1:4200/work-pools/work-pool/pool-tp
+
+
+> prefect --no-prompt deploy flow_mlops.py:reentrainement --name hebdomadaire --pool pool-tp --cron 0 6 * * 1
+Unable to read the specified config file. Reason: [Errno 2] No such file or 
+directory: 'prefect.yaml'. Skipping.
+Your Prefect workers will attempt to load your flow from: 
+C:\Users\nasri\OneDrive\Desktop\5e\MLOps\tp-mlops\flow_mlops.py. To see more 
+options for managing your flow's code, run:
+
+        $ prefect init
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Deployment 'reentrainement-fraude/hebdomadaire' successfully created with   │
+│ id 'a1da7c03-0924-4789-9d13-07bb25fef0d3'.                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+View Deployment in UI: http://127.0.0.1:4200/deployments/deployment/a1da7c03-0924-4789-9d13-07bb25fef0d3
+
+
+To execute flow runs from these deployments, start a worker in a separate 
+terminal that pulls work from the 'pool-tp' work pool:
+
+        $ prefect worker start --pool 'pool-tp'
+
+To schedule a run for this deployment, use the following command:
+
+        $ prefect deployment run 'reentrainement-fraude/hebdomadaire'
+
+
