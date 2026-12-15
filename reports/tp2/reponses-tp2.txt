@@ -1,0 +1,38 @@
+TP 2 - Pipeline MLOps simple
+Reponses aux questions du compte rendu
+============================================
+
+1. Pourquoi l'entrainement ne doit-il jamais refaire le decoupage train / test ?
+Le decoupage est fait une seule fois par l'etape preparer, qui ecrit train.csv et
+test.csv. Si l'entrainement redecoupait lui-meme, il pourrait utiliser des lignes du
+jeu de test pour apprendre : le modele serait evalue sur des donnees deja vues et le F1
+serait faussement bon. Chaque etape a un seul role, et toutes utilisent les memes fichiers.
+
+2. Interet d'une execution parent avec des enfants ?
+Le run parent represente tout le pipeline ; chaque enfant represente une etape
+(preparer, entrainer, evaluer). On voit d'un coup d'oeil quelle etape a pris du temps
+ou a echoue, avec ses propres parametres et metriques, tout en gardant le lien entre
+elles. C'est plus lisible et plus facile a comparer qu'une seule execution qui melange tout.
+
+3. Comment choisir le seuil de 0.82 dans un vrai projet ?
+On ne le choisit pas au hasard : on part du besoin metier (cout d'une fraude ratee
+contre cout d'une fausse alerte), on mesure le modele actuellement en production et
+une reference simple, et on fixe le seuil pour qu'un nouveau modele ne soit jamais moins
+bon que celui en place. Le seuil se decide avec le metier et se revoit regulierement.
+
+4. Deux etudiants lancent le pipeline avec des params.yaml differents, sans les versionner ?
+Ils obtiennent deux modeles differents sans pouvoir expliquer pourquoi. Personne ne
+peut savoir quels reglages ont produit quel modele, ni reproduire le meilleur. C'est
+pour cela que params.yaml est dans Git, et que les parametres sont journalises dans MLflow.
+
+5. Quelle etape serait la plus couteuse sur un vrai jeu de donnees ?
+L'entrainement (300 arbres sur des millions de lignes). Il faut donc eviter de le
+relancer pour rien : mettre en cache les resultats des etapes et ne rejouer que ce qui
+a change (c'est ce que fera DVC au TP 4), et prevoir des machines plus puissantes.
+
+6. Avec stratify=df['fraude'], le F1 passe de 0.8636 a 0.7849. Le modele est-il moins bon ?
+Pas forcement. On a change le decoupage, donc le jeu de test n'est plus le meme : on
+mesure le modele sur d'autres transactions. Avec seulement 11.4 % de fraudes, quelques
+fraudes difficiles de plus ou de moins dans le test font beaucoup varier le F1. On mesure
+surtout la variabilite liee au decoupage, pas une baisse de qualite. Pour comparer deux
+modeles, il faut le meme jeu de test (ou une validation croisee).

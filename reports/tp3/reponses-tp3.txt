@@ -1,0 +1,34 @@
+TP 3 - Enregistrer modeles et artefacts dans MLflow
+Reponses aux questions du compte rendu
+============================================
+
+1. Trois elements du dossier model en plus du fichier serialise (model.pkl) :
+- MLmodel : decrit le modele (flavors python_function et sklearn) et sa signature ;
+  c'est lui qui permet a MLflow de le recharger et de le servir.
+- requirements.txt (et conda.yaml) : la liste des librairies et de leurs versions
+  (scikit-learn, pandas...) ; on peut reinstaller exactement les memes.
+- python_env.yaml : la version de Python et la facon de recreer l'environnement ;
+  c'est ce qu'utilise mlflow models serve pour lancer le modele ailleurs.
+
+2. Difference entre une version et un alias ?
+Une version est un numero fixe (1, 2, 3...) donne a chaque enregistrement du modele :
+elle ne change jamais. Un alias (production, staging) est une etiquette mobile qu'on
+deplace d'une version a l'autre. Le service utilise l'alias pour suivre le modele
+choisi sans modifier son code : changer de modele ou revenir en arriere = deplacer l'alias.
+
+3. Expliquer une decision prise il y a six mois : quelles informations ?
+- quelle version du modele etait en production a cette date (historique des alias) ;
+- l'execution qui l'a produite : parametres, metriques, artefacts (matrice de confusion) ;
+- le commit Git du code et la version des donnees (tags de l'execution) ;
+- l'entree recue et la prediction renvoyee (journal du service).
+
+4. Pourquoi journaliser le commit Git et la version des donnees comme tags ?
+Parce qu'un modele depend de trois choses : le code, les donnees et les parametres.
+MLflow garde les parametres ; avec le commit et la version des donnees, on sait
+exactement quoi recuperer (git checkout + dvc checkout) pour reconstruire le meme modele.
+
+5. Interet de la signature pour l'equipe de l'API (TP 10) ?
+La signature decrit les colonnes attendues (montant, anciennete, freq_24h, nuit) et
+leurs types. L'equipe sait exactement quoi envoyer, et une requete mal formee est
+refusee tout de suite avec un message clair, au lieu d'echouer plus loin avec une
+erreur incomprehensible. C'est le contrat entre le modele et l'API.

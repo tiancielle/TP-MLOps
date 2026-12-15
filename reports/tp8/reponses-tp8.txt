@@ -1,0 +1,70 @@
+TP 8 - Appliquer des techniques XAI
+Reponses aux questions du compte rendu
+============================================
+
+1. Phrase pour Mme Benali et contrefactuel. Pourquoi pas "ayez 92 mois d'anciennete" ?
+Phrase : "Madame, votre paiement de 1 800 MAD a ete mis en attente pour verification,
+principalement parce qu'il a ete fait de nuit et que son montant est eleve par rapport
+a vos habitudes. Il ne s'agit pas d'un refus : un conseiller va le verifier."
+Contrefactuel : "Le meme paiement fait de jour n'aurait pas ete signale" (P passe de
+0.89 a 0.098).
+On ne propose pas "ayez 92 mois d'anciennete" car ce n'est pas actionnable : la
+cliente ne peut pas changer son anciennete. Un contrefactuel doit porter sur quelque
+chose que la personne peut modifier.
+
+2. MDI, permutation et SHAP global donnent-ils le meme classement ? Pourquoi nuit 0.093 (MDI) et 0.193 (permutation) ?
+Pas tout a fait. Les trois mettent montant en tete, mais l'ordre des autres change
+(MDI : anciennete puis freq_24h puis nuit ; permutation : freq_24h, anciennete puis nuit ;
+SHAP : anciennete, nuit et freq_24h presque a egalite).
+Le MDI compte les decoupages dans les arbres : une variable binaire comme nuit (0 ou 1)
+ne permet qu'un seul decoupage, alors que montant en offre des milliers, donc le MDI la
+sous-estime. La permutation mesure la perte reelle de F1 quand on melange nuit : elle
+est importante pour la decision, d'ou 0.193.
+
+3. LIME : quelles contributions sont stables ? Quelle regle avant de communiquer ?
+Montant et nuit sont stables (toujours le meme signe). L'anciennete change de signe
+selon la graine avec 500 voisins (-0.007 / +0.060), et la frequence avec 2 000 voisins
+(-0.037 / +0.012). Regle : relancer l'explication plusieurs fois et ne communiquer au
+client que les contributions stables.
+
+4. Etape 7 : quelle information a revele la fuite ? Pourquoi un F1 de 0.93 aurait du alerter ?
+L'importance par permutation : statut_enquete pese 0.754, bien plus que montant (0.285).
+Cette colonne n'est connue qu'apres l'enquete, donc pas au moment de la decision.
+Un F1 qui saute de 0.86 a 0.93 juste en ajoutant une colonne est "trop beau pour etre
+vrai" : c'est le signe classique d'une fuite de donnees.
+
+5. Logistique + log(montant) (0.8593) ou foret (0.8636) pour bloquer des paiements ?
+La logistique. L'ecart de F1 est tres faible (0.004), et la logistique est lisible :
+chaque coefficient s'explique simplement, la decision est exacte et stable. Pour une
+decision qui bloque le paiement d'un client, la loi (09-08) et la confiance exigent de
+pouvoir expliquer clairement. On garde la foret comme reference.
+
+6. Le modele ne voit pas le groupe. Pourquoi le groupe B a deux fois plus de fausses alertes ? Quelle metrique d'equite ?
+Le groupe B est plus frequent chez les clients recents, et l'anciennete est une variable
+du modele : elle sert de proxy (variable indirecte) du groupe. Les clients recents sont
+plus souvent signales, donc les honnetes du groupe B aussi : 2.13 % de fausses alertes
+contre 1.08 % pour A.
+Je choisis l'ecart de taux de fausses alertes (false positive rate, egalite des chances)
+: c'est l'erreur qui penalise des clients honnetes. Le taux d'alerte n'est pas adapte,
+car le taux reel de fraude est different entre les groupes (8 % contre 15.5 %).
+
+7. Comment comparer des explications d'outils differents (Orange, H2O en log-cote) ?
+On ne compare pas les valeurs brutes : on compare le classement des variables et le
+sens de leur effet. Il faut ramener tout le monde a la meme echelle (probabilite ou
+log-cote), regrouper les colonnes creees par l'outil (les deux colonnes de nuit dans
+Orange), et toujours expliquer le meme dossier avec le meme modele quand c'est possible.
+
+8. Si la colonne fautive s'appelait montant_verifie, quel garde-fou la detecterait ?
+Le garde-fou 1 ne regarde que les noms : un nom qui a l'air normal comme
+montant_verifie risque d'etre ajoute a la liste des variables autorisees, et il ne
+verrait alors plus rien. Le garde-fou 2, lui, regarde les valeurs et la detecte : part de la variable en tete =
+0.754 / (0.754 + 0.285 + 0.056 + 0.046 + 0.045) = 0.754 / 1.186 = 0.64 soit 64 %,
+superieur au seuil de 60 % : le flux s'arrete.
+
+9. Quels elements permettraient de reconstituer la decision de Mme Benali dans six mois ?
+- la version du modele dans le registre MLflow, avec ses parametres et metriques ;
+- les explications journalisees avec le modele (shap_benali.png, shap_global.png,
+  pdp_ice.png, monotonie.png) ;
+- la version des donnees (DVC, md5 cf9f6f86) et le commit Git du code ;
+- la fiche modele (MODEL_CARD.md) avec les limites connues ;
+- l'entree exacte (benali.csv) et la prediction (P = 0.89).

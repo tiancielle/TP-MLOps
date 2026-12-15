@@ -1,0 +1,24 @@
+TP 10 - Deployer et securiser une API REST
+Reponses aux questions du compte rendu
+============================================
+
+1. Flask 500 ou FastAPI 422 ? FastAPI. Le 422 dit que l'erreur vient de la requête et nomme le champ fautif (body, montant), en JSON. Le 500 de Flask laisse croire que le serveur est en panne, sans rien expliquer.
+
+2. 404, 405, 422. 404 : l'adresse n'existe pas (/predict). 405 : l'adresse existe, mais pas avec cette méthode (GET au lieu de POST). 422 : l'adresse et la méthode sont bonnes, mais les données sont refusées par le schéma.
+
+3. Chargement du modèle. Médianes : 29,7 ms (chargé une fois) et 125,6 ms (rechargé à chaque appel), soit un rapport d'environ 4,2. Les cinq tests vérifient les réponses, pas la vitesse, et les deux versions donnent les mêmes réponses. Un test de performance (charge ou latence maximale) aurait détecté le problème.
+
+4. Plusieurs processus. 24 req/s avec 1 processus, 38 req/s avec 2. La limite de 60 par minute n'est plus exacte : chaque processus a son propre compteur en mémoire, donc une clé peut passer jusqu'à 120 requêtes par minute. Il faut un compteur partagé (Redis) ou une passerelle.
+
+5. Clé longue en HTTP. Non, elle aurait été lue aussi facilement que admin : sa longueur empêche de la deviner, pas de l'intercepter. Il faut toujours combiner clé forte et HTTPS.
+
+6. Essais de clés illimités. Compter aussi les échecs 401, par adresse IP et avant la vérification de la clé, puis bloquer temporairement après quelques échecs (par exemple 10 par minute), et déclencher une alerte.
+
+7. .env dans les deux fichiers. .gitignore l'empêche d'entrer dans le dépôt Git, .dockerignore l'empêche d'entrer dans l'image : ce sont deux voies de fuite différentes. En production, la clé vient d'un coffre à secrets (Vault, coffre du fournisseur cloud) et est fournie au lancement.
+
+8. nuit = 7. Une erreur 500 se voit. Ici, l'API répond 200 avec une probabilité normale (0,8899) calculée sur une donnée impossible : personne ne remarque l'erreur et une mauvaise décision peut être prise.
+
+9. Code ou déploiement ?
+   - Code de l'API : clé d'API (2), validation (4), limite de débit (5), erreurs discrètes (6), journal (8).
+   - Déploiement : HTTPS (1), conteneur sans privilèges (7).
+   - Les deux : secrets (3), car le code lit la clé dans l'environnement et le déploiement la fournit. En production, la limite de débit passe aussi côté passerelle.

@@ -1,0 +1,34 @@
+TP 1 - Decouverte de la boite a outils MLOps
+Reponses aux questions du compte rendu
+============================================
+
+1. Parametre ou metrique dans MLflow ?
+Un parametre est un reglage choisi AVANT l'entrainement : il ne change pas pendant
+l'execution. Exemple : n_estimators = 300 ou max_depth = 12.
+Une metrique est un resultat MESURE apres l'entrainement. Exemple : F1 = 0.8636.
+On fixe les parametres, on observe les metriques.
+
+2. Deux executions avec un F1 tres proche mais des durees tres differentes ?
+Je promeus la plus rapide. Un ecart de F1 tres faible (par exemple 0.8636 contre 0.8669)
+n'est pas significatif sur un jeu de test de 1 250 lignes, alors qu'un modele plus
+rapide coute moins cher, repond plus vite en production et se reentraine plus vite.
+A performance egale, on choisit le modele le plus simple et le plus leger.
+
+3. Pourquoi l'alias production plutot que le numero de version ?
+Le service charge models:/fraude@production. Pour mettre un nouveau modele en
+production, on deplace seulement l'alias dans le registre : on ne touche ni au code ni
+au service. Et pour revenir en arriere, on remet l'alias sur l'ancienne version.
+Avec un numero de version ecrit en dur, il faudrait modifier le code et redeployer.
+
+4. Que contient le fichier .dvc, et pourquoi Git ne suit-il pas le CSV ?
+Le fichier .dvc est un petit fichier texte qui contient l'empreinte md5 du fichier, sa
+taille et son chemin. C'est une "etiquette" qui pointe vers la vraie donnee, rangee dans
+le cache et le stockage DVC. Git n'est pas fait pour les gros fichiers : chaque version
+du CSV resterait pour toujours dans l'historique et le depot grossirait sans fin.
+Git suit l'etiquette, DVC s'occupe des donnees.
+
+5. Deux informations a journaliser en plus pour une execution reproductible :
+- le commit Git du code (pour savoir quel code a produit le modele) ;
+- la version des donnees (le md5 du fichier .dvc) ;
+- on peut aussi ajouter la graine aleatoire (random_state) et les versions des
+  librairies (pip freeze, version de Python).

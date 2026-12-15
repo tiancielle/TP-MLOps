@@ -1,0 +1,49 @@
+TP 5 - Explorer l'AutoML et le low-code (Orange, KNIME, FLAML)
+Reponses aux questions du compte rendu
+============================================
+
+1. kNN : exactitude (CA) 0.904 mais F1 0.478. Pourquoi ? Pourquoi la normalisation aide ?
+Il n'y a que 11.4 % de fraudes : un modele qui dit presque toujours "pas fraude" a deja
+une bonne exactitude. Le F1, lui, regarde seulement la classe fraude (precision et
+rappel) : il montre que le kNN rate beaucoup de fraudes.
+Le kNN compare des distances. Sans normalisation, le montant (des milliers de MAD)
+ecrase les autres colonnes (nuit vaut 0 ou 1). Normalisees, toutes les variables
+comptent a egalite, et le F1 passe a 0.780.
+
+2. Sans "Replicable training", le F1 de la foret change a chaque execution. Pourquoi est-ce un probleme ?
+En MLOps, on doit pouvoir reproduire un modele et comparer deux essais. Si le resultat
+change tout seul, on ne sait pas si une amelioration vient de nos reglages ou du hasard.
+Reglage equivalent : dans KNIME, la graine (static random seed) des noeuds ; dans
+scikit-learn, random_state=42 ; dans FLAML, seed=42.
+
+3. Gradient Boosting : 29 fraudes manquees, 15 fausses alertes. Laquelle coute le plus cher ?
+Les 29 fraudes manquees : la banque perd l'argent et la confiance du client. Une fausse
+alerte coute un appel de verification et un client un peu gene. Pour deplacer
+l'equilibre : baisser le seuil de decision (par exemple 0.3 au lieu de 0.5) pour
+detecter plus de fraudes, ou donner plus de poids a la classe fraude (class_weight).
+
+4. Pourquoi KNIME exige-t-il le noeud Number to String ?
+La colonne fraude contient 0 et 1 : KNIME la voit comme un nombre, donc comme une
+regression. Number to String la transforme en categorie pour faire une classification.
+Dans Orange, on definit fraude comme "target" de type categorical dans le widget File.
+Si on l'oublie, l'outil fait une regression (il predit 0.37 au lieu d'une classe) ou
+refuse les modeles de classification.
+
+5. Composant AutoML de KNIME contre FLAML ?
+Les deux automatisent le choix de l'algorithme et de ses hyperparametres, et la
+validation. A notre charge : preparer les donnees, choisir la metrique (F1), le budget
+de temps, et verifier le resultat. Traces : KNIME montre le tableau des modeles essayes
+dans le workflow ; FLAML ecrit un journal de la recherche (chaque essai avec sa
+config et son score) et s'enregistre dans MLflow, donc la trace est versionnee.
+
+6. Comment versionner fraude-tp5.ows, tp5-fraude.knwf et fraude-gb.pkcls ?
+Les workflows (.ows, .knwf) dans Git comme du code ; le modele binaire (.pkcls) avec DVC
+ou dans le registre MLflow. Il manque a Orange et a KNIME Analytics Platform un moyen de
+servir le modele en production : pas d'API, pas de registre, pas de surveillance
+(KNIME Business Hub, payant, le permet).
+
+7. Le reglage manuel (0.8669) et FLAML (0.8636) battent Orange et KNIME. Le low-code perd-il son interet ?
+Non. Le low-code sert a explorer vite, a comprendre les donnees et a montrer les
+resultats a des personnes qui ne codent pas (analystes, metier, etudiants). Je le
+recommande pour le prototypage et la pedagogie ; pour la production, on passe au code
+(versionne, teste, automatise).

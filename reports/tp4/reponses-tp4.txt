@@ -1,0 +1,34 @@
+TP 4 - Versioning des donnees avec DVC
+Reponses aux questions du compte rendu
+============================================
+
+1. Pourquoi la taille du depot .git ne redescend-elle pas apres suppression du gros fichier ?
+Git garde tout l'historique. Le gros fichier a ete commite une fois : il reste stocke
+dans les objets de ce commit, meme si on le supprime ensuite. On peut toujours revenir
+a ce commit et le retrouver. Pour l'enlever vraiment, il faudrait reecrire l'historique.
+C'est pour ca qu'on ne doit jamais commiter de gros fichiers de donnees dans Git.
+
+2. Que contient le fichier .dvc, et ou sont reellement les donnees ?
+Le fichier .dvc contient l'empreinte md5 du fichier, sa taille et son chemin. Les vraies
+donnees sont dans le cache DVC (.dvc/cache) et dans le stockage distant configure
+(C:\dvcstore, ou un stockage cloud S3 / MinIO en entreprise).
+
+3. Un collegue fait git checkout v1 mais oublie dvc checkout. Que risque-t-il ?
+Le code et le fichier .dvc sont en v1, mais le CSV sur son disque est encore celui de
+la v2 (montants x 1.3). Il croit travailler sur la v1 et entraine en realite sur la v2 :
+resultats faux et impossibles a reproduire, sans aucun message d'erreur.
+(dvc status le signalerait.)
+
+4. On modifie uniquement max_depth. Pourquoi la preparation n'est-elle pas rejouee ?
+DVC compare les empreintes des dependances de chaque etape (dvc.lock). L'etape preparer
+ne depend pas de max_depth : ses entrees n'ont pas change, donc DVC reutilise son
+resultat ("didn't change, skipping"). Seules entrainer et evaluer, qui dependent de
+max_depth, sont relancees. On gagne du temps.
+
+5. DVC et MLflow se recouvrent-ils ?
+Un peu, mais ils n'ont pas le meme role.
+- DVC versionne les donnees et le pipeline : il sait quelles donnees et quelles etapes
+  ont produit un resultat, et ne rejoue que ce qui a change.
+- MLflow suit les experiences (parametres, metriques, artefacts), les compare, et gere
+  le registre des modeles (versions, alias production) et leur service.
+On utilise les deux : DVC pour reproduire, MLflow pour comparer et deployer.
