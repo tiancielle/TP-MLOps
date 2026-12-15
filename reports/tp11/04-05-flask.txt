@@ -1,0 +1,7 @@
+--- Flask v1
+montant 1800 : Fraude probable : probabilite 0.8899
+montant -5 : Transaction normale : probabilite 0.0011
+montant abc : Tous les champs doivent etre des nombres.
+--- Flask v2
+montant 1800 : Fraude probable : probabilite 0.8899
+montant -5 : Valeur hors bornes : montant

@@ -1,0 +1,15 @@
+Benali : Fraude probable : probabilite 0,8899 - modele 1.0.0, reference 4a0ae921
+montant -5 (navigateur) : La valeur doit être supérieure ou égale à 0,01.
+montant -5 (serveur Django) : Assurez-vous que cette valeur est supérieure ou égale à 0.01.
+250, 84, 1, jour : Transaction normale : probabilite 0,0 - modele 1.0.0, reference dfcf7977
+12000, 2, 15, nuit : Fraude probable : probabilite 1,0 - modele 1.0.0, reference 96f7be88
+--- journal de l'API pendant ces 5 tests
+2026-12-04 16:54:33,384 INFO prediction id=4a0ae921 version=1.0.0 proba=0.8899 duree_ms=76.1
+2026-12-04 16:54:36,755 INFO prediction id=dfcf7977 version=1.0.0 proba=0.0000 duree_ms=64.1
+2026-12-04 16:54:39,216 INFO prediction id=96f7be88 version=1.0.0 proba=1.0000 duree_ms=59.6
+API arretee : Service de prediction indisponible, reessayez plus tard.
+--- administration Django
+ | DATE | MONTANT | ANCIENNETE | FREQ 24H | NUIT | PROBABILITE | FRAUDE | ID REQUETE
+ | 4 décembre 2026 16:54 | 12000,0 | 2 | 15 | True | 1,0 | True | 96f7be88
+ | 4 décembre 2026 16:54 | 250,0 | 84 | 1 | False | 0,0 | False | dfcf7977
+ | 4 décembre 2026 16:54 | 1800,0 | 30 | 4 | True | 0,8899 | True | 4a0ae921

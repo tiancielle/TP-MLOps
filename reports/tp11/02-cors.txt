@@ -1,0 +1,28 @@
+--- SANS --env-file .env (cle fournie a la main)
+2026-12-04 16:51:07,162 INFO origines web autorisees (CORS) : AUCUNE
+> python verifier_cors.py
+http://localhost:8081    -> 400  REFUSEE
+http://localhost:8082    -> 400  REFUSEE
+http://localhost:9999    -> 400  REFUSEE
+
+--- AVEC --env-file .env
+INFO:     Loading environment from '.env'
+2026-12-04 16:51:26,405 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     Started server process [5796]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+
+> python appel.py GET http://localhost:8000/health
+200 OK
+{"statut":"ok","modele_charge":true}
+
+> python appel.py POST http://localhost:8000/v1/predict --cle cle-app-mobile-tp11
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"3b3161da"}
+
+> python verifier_cors.py
+http://localhost:8081    -> 200  autorisee
+http://localhost:8082    -> 200  autorisee
+http://localhost:9999    -> 400  REFUSEE
+

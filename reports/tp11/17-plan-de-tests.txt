@@ -1,0 +1,20 @@
+# 2
+test2-moins5 : Donnees saisies invalides.   (221 ms)
+# 3
+test3-mauvaise-cle : Application non autorisee.   (126 ms)
+# 4
+test4-conteneur-arrete : Pas de connexion au service.   (396 ms)
+API arretee : Service de prediction indisponible, reessayez plus tard.
+# 5
+test5-api-muette : Le service ne repond pas, reessayez.   (8194 ms)
+# 6
+console navigateur : Access to fetch at 'http://localhost:8000/v1/predict' from origin 'http://localhost:8081' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+test6-sans-cors : Pas de connexion au service.   (532 ms)
+docker logs sans-cors :
+2026-12-04 16:58:31,066 INFO origines web autorisees (CORS) : AUCUNE
+INFO:     172.17.0.1:59902 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+# 7
+montant -5 (serveur Django) : Assurez-vous que cette valeur est supérieure ou égale à 0.01.
+lignes predict dans le journal du conteneur : 0
+# retour a la normale
+retour-normal : Fraude probable Probabilite : 0.8899 modele 1.0.0 - ref. b1d2b737   (374 ms)

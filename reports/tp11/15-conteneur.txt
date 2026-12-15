@@ -1,0 +1,6 @@
+887aec1c8048d570e6eeeee0bd9c6da8cb69298daa4ef366b327b6c57945fe24
+fraude-tp11 Up 10 seconds 0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+> python appel.py POST http://localhost:8000/v1/predict --cle cle-app-mobile-tp11
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"7e77a7d5"}
+

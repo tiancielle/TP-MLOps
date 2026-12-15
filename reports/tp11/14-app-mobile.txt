@@ -1,0 +1,11 @@
+bouton desactive pendant l'appel : true
+resultat : Fraude probable Probabilite : 0.8899 modele 1.0.0 - ref. 8ee078fd   (3103 ms)
+montant -5 : Donnees saisies invalides.   (82 ms)
+apres l'erreur, 1800 : Fraude probable Probabilite : 0.8899 modele 1.0.0 - ref. 783ae1e6   (158 ms)
+--- journal de l'API
+INFO:     127.0.0.1:54591 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+2026-12-04 16:56:45,758 INFO prediction id=8ee078fd version=1.0.0 proba=0.8899 duree_ms=68.2
+INFO:     127.0.0.1:52017 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52017 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Content
+2026-12-04 16:56:46,443 INFO prediction id=783ae1e6 version=1.0.0 proba=0.8899 duree_ms=75.3
+INFO:     127.0.0.1:52017 - "POST /v1/predict HTTP/1.1" 200 OK
