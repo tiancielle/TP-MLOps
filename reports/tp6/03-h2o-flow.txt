@@ -1,0 +1,15 @@
+modeles dans le classement : true
+1	23:14:04.90	INFO	Validation	5-fold cross-validation will be used.
+3	23:14:04.93	INFO	Validation	Build control seed: 42
+VARIABLE IMPORTANCES : VARIABLE IMPORTANCES PREVIEW POJO Preview POJO OUTLINEFLOWSCLIPSHELP Help Using Flow for the first time? Quickstart Videos Or, view example Flows to explore and learn H2O. STAR H2O ON GITHUB! St
+TRAINING METRICS - CONFUSION MATRIX : TRAINING METRICS - CONFUSION MATRIX ROW LABELS: ACTUAL CLASS; COLUMN LABELS: PREDICTED CLASS 0 1 Error Rate Precision 0 3266 50 0.0151 50 / 3 316 0.99 1 24 410 0.0553 24 / 434 0.89 Total 3290 460 0.0197 74 / 3 750 Reca
+CROSS VALIDATION METRICS - CONFUSION MATRIX : CROSS VALIDATION METRICS - CONFUSION MATRIX ROW LABELS: ACTUAL CLASS; COLUMN LABELS: PREDICTED CLASS 0 1 Error Rate Precision 0 3238 78 0.0235 78 / 3 316 0.98 1 77 357 0.1774 77 / 434 0.82 Total 3315 435 0.0413 155 / 3 
+Warning: Your H2O cluster version is (4 months and 3 days) old.  There may be a newer version available.
+Please download and install the latest version from: https://h2o-release.s3.amazonaws.com/h2o/latest_stable.html
+Importance des variables de GBM_1_AutoML_1_20261214_231404
+  variable  relative_importance  percentage
+   montant           566.062744    0.495334
+  freq_24h           225.891449    0.197666
+anciennete           192.719604    0.168639
+      nuit           158.117188    0.138361
+Closing connection _sid_8028 at exit

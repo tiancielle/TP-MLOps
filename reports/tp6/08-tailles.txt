@@ -1,0 +1,5 @@
+fraude-h2o    v1  dossier MLflow : 5.16 Mo
+fraude-flaml  v1  dossier MLflow : 0.04 Mo
+fraude        v1  dossier MLflow : 21.18 Mo
+models/model_flaml.pkl : 43 Ko
+models/model.pkl (foret TP 3) : 7.8 Mo

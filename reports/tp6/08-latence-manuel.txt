@@ -1,0 +1,6 @@
+--- modele manuel du TP 3 (fraude@production), port 8102
+> python src/client.py 8102
+reponse : 200 {'predictions': [1]}
+mediane 99.3 ms
+p95     137.1 ms
+

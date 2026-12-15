@@ -1,0 +1,22 @@
+=== 0. etat initial : service H2O relance sur le serveur actuel
+reponse : 200
+{"predictions": [{"predict": 1, "p0": 6.510154972994009e-06, "p1": 0.999993489845027}]}
+
+=== 1. H2O redemarre (Ctrl+C puis java -jar ...)
+=== 2. appel du port 8100 apres le redemarrage
+reponse : 400
+H2OKeyNotFoundArgumentException:
+Error: Object 'StackedEnsemble_AllModels_1_AutoML_1_20261214_231404' not found in function: predict for argument: model
+
+=== 3. relance de mlflow models serve
+> python src/client.py 8100
+reponse : 200 {'predictions': [{'predict': 1, 'p0': 6.510154972994009e-06, 'p1': 0.999993489845027}]}
+mediane 297.5 ms
+p95     551.5 ms
+
+=== 4. H2O arrete : le port 8101 (FLAML)
+> python src/client.py 8101
+reponse : 200 {'predictions': [1]}
+mediane 12.3 ms
+p95     17.4 ms
+

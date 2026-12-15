@@ -1,0 +1,5 @@
+> python src/client.py 8101
+reponse : 200 {'predictions': [1]}
+mediane 14.2 ms
+p95     23.7 ms
+

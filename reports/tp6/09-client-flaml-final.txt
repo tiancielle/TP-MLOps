@@ -1,0 +1,3 @@
+reponse : 200 {'predictions': [1]}
+mediane 15.6 ms
+p95     32.6 ms
