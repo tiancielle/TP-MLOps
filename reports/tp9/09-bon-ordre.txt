@@ -1,0 +1,50 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 523B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 68B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.15kB done
+#4 DONE 0.1s
+
+#5 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#5 DONE 0.2s
+
+#6 [2/6] WORKDIR /app
+#6 CACHED
+
+#7 [3/6] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/6] COPY api/ ./api/
+#9 DONE 0.0s
+
+#10 [6/6] COPY models/ ./models/
+#10 DONE 0.2s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.5s done
+#11 exporting manifest sha256:3d3130ac162ff7c390d8a51fd9876551192a28d261b315f2429260a8285bcb18 0.0s done
+#11 exporting config sha256:dadf2c322d787fec11d5b9db155c788b7c4e8dcf5fd35a707567999a7797ab79 0.0s done
+#11 exporting attestation manifest sha256:c956bca9dae4788fa2ed2560a4b3cb36339d880d67a3f8ab8a47a33770276da4
+#11 exporting attestation manifest sha256:c956bca9dae4788fa2ed2560a4b3cb36339d880d67a3f8ab8a47a33770276da4 0.2s done
+#11 exporting manifest list sha256:edf132074a89bce64fe7ae6523f371c8cb99ff6c6b90418f920f5084f13924c5
+#11 exporting manifest list sha256:edf132074a89bce64fe7ae6523f371c8cb99ff6c6b90418f920f5084f13924c5 0.0s done
+#11 naming to docker.io/library/fraude-api:1.1 done
+#11 unpacking to docker.io/library/fraude-api:1.1 0.1s done
+#11 DONE 1.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/zze79j78l8hvr6kc2k4nsebgn

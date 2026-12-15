@@ -1,0 +1,11 @@
+Python 3.13.9
+docker.io/library/python:3.12-slim
+Python 3.12.16
+Bonjour depuis un conteneur
+Python 3.12.16
+CONTAINER ID   IMAGE              COMMAND              CREATED                  STATUS                              PORTS     NAMES
+a4ce5a340588   python:3.12-slim   "python --version"   Less than a second ago   Exited (0) Less than a second ago             essai
+essai
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE              ID             DISK USAGE   CONTENT SIZE   EXTRA
+python:3.12-slim   5b5fe805d367        179MB         45.4MB        

@@ -1,0 +1,9 @@
+﻿IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   8ee5793cf8d2        691MB          157MB        
+150 Mo
+Untagged: fraude-api:1.0
+Deleted: sha256:8ee5793cf8d21ca567b8fd0b9eb6e36d3025625733a6284497cc43591ebaa542
+Loaded image: fraude-api:1.0
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   8ee5793cf8d2        691MB          157MB        
+

@@ -1,0 +1,9 @@
+﻿PS> kubectl run client --rm -i --restart=Never --image=fraude-api:1.0 -- python api/client.py 10
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+07:51:18 {'v1.0': 19} pods: 2 erreurs: 0
+07:51:20 {'v1.0': 26} pods: 2 erreurs: 0
+07:51:22 {'v1.0': 26} pods: 2 erreurs: 0
+07:51:24 {'v1.0': 27} pods: 2 erreurs: 0
+reponses par pod : {'fraude-api-7b597b698c-2j9qm': 55, 'fraude-api-7b597b698c-8lcdn': 43}
+pod "client" deleted from default namespace

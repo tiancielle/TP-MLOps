@@ -1,0 +1,2 @@
+﻿{"statut":"ok","version":"1.0","hote":"fraude-api-7b597b698c-2j9qm"}
+{"fraude":true,"probabilite":0.8899,"version":"1.0","hote":"fraude-api-7b597b698c-2j9qm"}

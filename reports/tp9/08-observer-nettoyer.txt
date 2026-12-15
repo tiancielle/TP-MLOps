@@ -1,0 +1,24 @@
+﻿INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     172.17.0.1:57088 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57088 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57088 - "POST /predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57088 - "POST /predict HTTP/1.1" 422 Unprocessable Entity
+1.9.1
+/app:
+api
+models
+requirements.txt
+
+/app/models:
+model.pkl
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O   PIDS
+c737add629c2   fraude    0.21%     140.2MiB / 6.69GiB   2.05%     3.18kB / 2.08kB   0B / 0B     32
+fraude
+CONTAINER ID   IMAGE            COMMAND                  CREATED          STATUS                              PORTS     NAMES
+c737add629c2   fraude-api:1.0   "uvicorn api.main:ap…"   15 seconds ago   Exited (0) Less than a second ago             fraude
+fraude
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+

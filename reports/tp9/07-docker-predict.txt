@@ -1,0 +1,18 @@
+﻿c737add629c247fbeeaba5df24ea3282e9d709a8fdebda27a2d3fca595ef1fde
+CONTAINER ID   IMAGE            COMMAND                  CREATED          STATUS         PORTS                                         NAMES
+c737add629c2   fraude-api:1.0   "uvicorn api.main:ap…"   10 seconds ago   Up 4 seconds   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp   fraude
+
+statut version hote        
+------ ------- ----        
+ok     1.0     c737add629c2
+
+
+
+fraude probabilite version hote        
+------ ----------- ------- ----        
+  True      0,8899 1.0     c737add629c2
+
+
+requete incomplete :
+422
+

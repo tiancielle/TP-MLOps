@@ -1,0 +1,8 @@
+deployment.apps "fraude-api" deleted from default namespace
+service "fraude-api" deleted from default namespace
+Deleting cluster "tp-mlops" ...
+Deleted nodes: ["tp-mlops-control-plane"]
+Untagged: fraude-api:2.0
+Deleted: sha256:4718d3ea3c924c79c4bfc76f54fb56d143a285478addc206dd5a3fda10d841a2
+Untagged: fraude-api:2.1
+Deleted: sha256:8c26a09473f02bb52390da38ea2d9a94287b442fb73bb59a0de3942d6eb41a1d
